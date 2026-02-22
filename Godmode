@@ -1,0 +1,28 @@
+-- God Mode Script for Escape Tsunami
+local Player = game.Players.LocalPlayer
+local Character = Player.Character or Player.CharacterAdded:Wait()
+local Humanoid = Character:WaitForChild("Humanoid")
+
+-- Function to enable God Mode
+local function EnableGodMode()
+    -- Disables the 'Dead' state so the tsunami can't trigger a reset
+    Humanoid:SetStateEnabled(Enum.HumanoidStateType.Dead, false)
+    
+    -- Heals you every frame just in case
+    game:GetService("RunService").RenderStepped:Connect(function()
+        if Humanoid and Humanoid.Parent then
+            Humanoid.Health = Humanoid.MaxHealth
+        end
+    end)
+    
+    print("God Mode Enabled: You are now tsunami-proof.")
+end
+
+EnableGodMode()
+
+-- Re-enable if you respawn (for round-based games)
+Player.CharacterAdded:Connect(function(NewCharacter)
+    Character = NewCharacter
+    Humanoid = NewCharacter:WaitForChild("Humanoid")
+    EnableGodMode()
+end)
